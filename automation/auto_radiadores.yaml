@@ -24,6 +24,15 @@
         - input_boolean.radiador_entrada_auto
         - input_boolean.radiador_salon_auto
         - input_boolean.enable_radiators
+        - input_boolean.vacation_mode
+    - trigger: state
+      entity_id:
+        - climate.radiador_dormitorio
+        - climate.radiador_dario
+        - climate.radiador_estudio
+        - climate.radiador_entrada
+        - climate.radiador_salon
+      id: radiator_state
     - trigger: state
       entity_id:
         - light.luz_abuelo
@@ -49,6 +58,20 @@
                 option: remote_temperature
     - action: script.update_radiador_external_temperatures
     - choose:
+        - conditions:
+            - condition: state
+              entity_id: input_boolean.vacation_mode
+              state: 'on'
+          sequence:
+            - action: script.set_radiador
+              data:
+                entity:
+                  - climate.radiador_dormitorio
+                  - climate.radiador_dario
+                  - climate.radiador_estudio
+                  - climate.radiador_entrada
+                  - climate.radiador_salon
+                heating: false
         # Global disable wins first: when enable_radiators is off, every radiator is forced off.
         - conditions:
             - condition: state
@@ -64,6 +87,10 @@
                   - climate.radiador_entrada
                   - climate.radiador_salon
                 heating: false
+        - conditions:
+            - condition: trigger
+              id: radiator_state
+          sequence: []
       default:
         # Only Smart-enabled radiators follow the automatic schedule; manual mode leaves them untouched.
         - choose:

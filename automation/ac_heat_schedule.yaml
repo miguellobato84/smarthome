@@ -19,6 +19,9 @@
     - conditions:
       - condition: trigger
         id: heat_on
+      - condition: state
+        entity_id: input_boolean.vacation_mode
+        state: 'off'
       sequence:
       - action: climate.set_hvac_mode
         metadata: {}

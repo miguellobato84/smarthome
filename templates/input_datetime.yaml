@@ -10,3 +10,7 @@ go_to_bed:
   name: go_to_bed
   has_date: false
   has_time: true
+vacation_return:
+  name: Vacation return
+  has_date: true
+  has_time: true

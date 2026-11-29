@@ -1,4 +1,4 @@
-# touched: 2026-11-12 23:09:27 CET - align radiator and blind schedules with Workday
+# touched: 2026-11-29 22:41:10 CET - add vacation mode controls
 wallpanel:
   enabled: true
   hide_toolbar: true

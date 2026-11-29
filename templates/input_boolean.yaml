@@ -16,3 +16,6 @@ radiador_salon_auto:
 enable_radiators:
   name: enable_radiators
   icon: mdi:radiator
+vacation_mode:
+  name: Vacation mode
+  icon: mdi:beach

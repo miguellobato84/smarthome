@@ -1,0 +1,65 @@
+type: sections
+max_columns: 4
+title: vacation
+path: vacation
+sections:
+- type: grid
+  cards:
+  - type: heading
+    heading: Vacation mode
+    tap_action:
+      action: navigate
+      navigation_path: /dashboard-wallpanel/0
+    icon: mdi:arrow-left
+    heading_style: title
+    card_mod:
+      style: |
+        ha-icon-next {
+          display: none !important;
+        }
+  - type: custom:mushroom-template-card
+    entity: input_boolean.vacation_mode
+    primary: Vacation mode
+    secondary: >-
+      {% if is_state(entity, 'on') %}Active{% else %}Off{% endif %}
+    icon: mdi:beach
+    icon_color: "{{ 'amber' if is_state(entity, 'on') else 'disabled' }}"
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    grid_options:
+      columns: 8
+      rows: 1
+  - type: tile
+    entity: input_datetime.vacation_return
+    name: Return date and time
+    icon: mdi:calendar-clock
+    grid_options:
+      columns: 8
+      rows: 1
+  - type: custom:mushroom-template-card
+    entity: input_datetime.vacation_return
+    primary: Time until return
+    secondary: >-
+      {% set return_at = as_timestamp(states(entity), 0) %}
+      {% set remaining = (return_at - as_timestamp(now())) | int %}
+      {% if is_state('input_boolean.vacation_mode', 'on') and remaining > 0 %}
+        {% set days = (remaining // 86400) | int %}
+        {% set hours = ((remaining % 86400) // 3600) | int %}
+        {% set minutes = ((remaining % 3600) // 60) | int %}
+        {% if days > 0 %}{{ days }}d {% endif %}{{ hours }}h {{ minutes }}m remaining
+      {% elif is_state('input_boolean.vacation_mode', 'on') %}
+        Return time passed
+      {% else %}
+        Set a future return date and time, then activate vacation mode
+      {% endif %}
+    icon: mdi:timer-sand
+    icon_color: "{{ 'amber' if is_state('input_boolean.vacation_mode', 'on') else 'disabled' }}"
+    multiline_secondary: true
+    grid_options:
+      columns: 8
+      rows: 1
+  column_span: 4
+cards: []
+dense_section_placement: true

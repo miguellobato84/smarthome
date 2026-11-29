@@ -1,0 +1,67 @@
+- id: '1772400000000'
+  alias: vacation_mode
+  description: Validate the vacation return time, restore normal operation when it expires, and keep AC heating off while away.
+  triggers:
+  - trigger: state
+    entity_id: input_boolean.vacation_mode
+    to: 'on'
+    id: activated
+  - trigger: state
+    entity_id: input_datetime.vacation_return
+    id: return_changed
+  - trigger: time
+    at: input_datetime.vacation_return
+    id: return_time
+  - trigger: homeassistant
+    event: start
+    id: startup
+  - trigger: state
+    entity_id: climate.melcloudhome_1986_5325
+    id: ac_state
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: activated
+      - condition: template
+        value_template: "{{ not has_value('input_datetime.vacation_return') or as_timestamp(states('input_datetime.vacation_return'), 0) <= as_timestamp(now()) }}"
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.vacation_mode
+    - conditions:
+      - condition: state
+        entity_id: input_boolean.vacation_mode
+        state: 'on'
+      - condition: trigger
+        id:
+        - return_changed
+        - return_time
+        - startup
+      - condition: template
+        value_template: "{{ not has_value('input_datetime.vacation_return') or as_timestamp(states('input_datetime.vacation_return'), 0) <= as_timestamp(now()) }}"
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.vacation_mode
+    - conditions:
+      - condition: state
+        entity_id: input_boolean.vacation_mode
+        state: 'on'
+      - condition: trigger
+        id:
+        - activated
+        - startup
+        - ac_state
+      - condition: template
+        value_template: "{{ has_value('input_datetime.vacation_return') and as_timestamp(states('input_datetime.vacation_return'), 0) > as_timestamp(now()) }}"
+      - condition: template
+        value_template: "{{ states('climate.melcloudhome_1986_5325') not in ['off', 'unknown', 'unavailable'] }}"
+      sequence:
+      - action: climate.set_hvac_mode
+        target:
+          entity_id: climate.melcloudhome_1986_5325
+        data:
+          hvac_mode: 'off'
+  mode: single
