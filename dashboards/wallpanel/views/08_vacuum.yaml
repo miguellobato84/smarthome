@@ -1,0 +1,160 @@
+type: sections
+max_columns: 4
+title: vacuum
+path: vacuum
+sections:
+- type: grid
+  cards:
+  - type: heading
+    heading: Vacuum
+    tap_action:
+      action: navigate
+      navigation_path: /dashboard-wallpanel/0
+    icon: mdi:arrow-left
+    heading_style: title
+    card_mod:
+      style: |
+        ha-icon-next {
+          display: none !important;
+        }
+  - type: heading
+    heading: Rooms
+    heading_style: subtitle
+  - type: custom:mushroom-template-card
+    primary: Main bathroom
+    secondary: Clean room
+    icon: mdi:shower
+    tap_action:
+      action: perform-action
+      perform_action: vacuum.clean_area
+      target:
+        entity_id: vacuum.qrevo_edge_2_set
+      data:
+        cleaning_area_id:
+          - bano_principal
+    grid_options:
+      columns: 8
+      rows: 1
+  - type: custom:mushroom-template-card
+    primary: Main bedroom
+    secondary: Clean room
+    icon: mdi:bed-king
+    tap_action:
+      action: perform-action
+      perform_action: vacuum.clean_area
+      target:
+        entity_id: vacuum.qrevo_edge_2_set
+      data:
+        cleaning_area_id:
+          - dormitorio_principal
+    grid_options:
+      columns: 8
+      rows: 1
+  - type: custom:mushroom-template-card
+    primary: Dario's bedroom
+    secondary: Clean room
+    icon: mdi:bed
+    tap_action:
+      action: perform-action
+      perform_action: vacuum.clean_area
+      target:
+        entity_id: vacuum.qrevo_edge_2_set
+      data:
+        cleaning_area_id:
+          - dormitorio_dario
+    grid_options:
+      columns: 8
+      rows: 1
+  - type: custom:mushroom-template-card
+    primary: Office
+    secondary: Clean room
+    icon: mdi:desk
+    tap_action:
+      action: perform-action
+      perform_action: vacuum.clean_area
+      target:
+        entity_id: vacuum.qrevo_edge_2_set
+      data:
+        cleaning_area_id:
+          - estudio
+    grid_options:
+      columns: 8
+      rows: 1
+  - type: custom:mushroom-template-card
+    primary: Guest bathroom
+    secondary: Clean room
+    icon: mdi:shower-head
+    tap_action:
+      action: perform-action
+      perform_action: vacuum.clean_area
+      target:
+        entity_id: vacuum.qrevo_edge_2_set
+      data:
+        cleaning_area_id:
+          - bano_invitados
+    grid_options:
+      columns: 8
+      rows: 1
+  - type: custom:mushroom-template-card
+    primary: Living room
+    secondary: Clean room
+    icon: mdi:sofa
+    tap_action:
+      action: perform-action
+      perform_action: vacuum.clean_area
+      target:
+        entity_id: vacuum.qrevo_edge_2_set
+      data:
+        cleaning_area_id:
+          - salon
+    grid_options:
+      columns: 8
+      rows: 1
+  - type: custom:mushroom-template-card
+    primary: Kitchen
+    secondary: Clean room
+    icon: mdi:silverware-fork-knife
+    tap_action:
+      action: perform-action
+      perform_action: vacuum.clean_area
+      target:
+        entity_id: vacuum.qrevo_edge_2_set
+      data:
+        cleaning_area_id:
+          - cocina
+    grid_options:
+      columns: 8
+      rows: 1
+  - type: heading
+    heading: Routines
+    heading_style: subtitle
+  - type: custom:mushroom-template-card
+    primary: Daily routine
+    secondary: Roborock routine
+    icon: mdi:calendar-play
+    tap_action:
+      action: perform-action
+      perform_action: button.press
+      target:
+        entity_id: button.qrevo_edge_2_set_diario
+    grid_options:
+      columns: 8
+      rows: 1
+  - type: heading
+    heading: Dock
+    heading_style: subtitle
+  - type: custom:mushroom-template-card
+    primary: Return to dock
+    secondary: Send vacuum home
+    icon: mdi:home-map-marker
+    tap_action:
+      action: perform-action
+      perform_action: vacuum.return_to_base
+      target:
+        entity_id: vacuum.qrevo_edge_2_set
+    grid_options:
+      columns: 8
+      rows: 1
+  column_span: 4
+cards: []
+dense_section_placement: true
