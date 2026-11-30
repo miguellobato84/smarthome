@@ -283,9 +283,12 @@ sections:
         - label: Vacation
         - icon: mdi:beach
         - path: /dashboard-wallpanel/vacation
-      - label: Vacuum
-      - icon: mdi:robot-vacuum
-      - path: /dashboard-wallpanel/vacuum
+      - type: custom:streamline-card
+        template: wallpanel_navigation
+        variables:
+        - label: Vacuum
+        - icon: mdi:robot-vacuum
+        - path: /dashboard-wallpanel/vacuum
     - type: custom:streamline-card
       template: wallpanel_navigation
       variables:
