@@ -105,7 +105,7 @@ wallpanel_weather_banner:
         {% set value = states(entity) %}
         {{ ((value | float(0) | round(0) | int) ~ '°C') if is_number(value) else '—' }} · Forecast
       icon: >-
-        {{ states('[[weather_entity]]') if has_value('[[weather_entity]]') else 'mdi:weather-partly-cloudy' }}
+        {{ 'weather-' ~ states('[[weather_entity]]') if has_value('[[weather_entity]]') else 'mdi:weather-partly-cloudy' }}
       color: blue
       tap_action:
         action: navigate

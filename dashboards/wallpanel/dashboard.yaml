@@ -1,4 +1,4 @@
-# touched: 2026-11-30 23:04:51 CET - add a compact forecast shortcut on the map
+# touched: 2026-11-30 23:06:47 CET - render the condition icon in the forecast banner
 wallpanel:
   enabled: true
   hide_toolbar: true
