@@ -1,4 +1,4 @@
-# touched: 2026-11-30 23:09:26 CET - keep the forecast banner inside the map on phones
+# touched: 2026-11-30 23:14:55 CET - show only three hourly forecasts in the map banner
 wallpanel:
   enabled: true
   hide_toolbar: true

@@ -225,7 +225,6 @@ sections:
     - type: custom:streamline-card
       template: wallpanel_weather_picture
       variables:
-      - temperature_entity: sensor.majadahonda_temperatura
       - weather_entity: weather.forecast_majadahonda
       - left: 75%
       - top: 15%
