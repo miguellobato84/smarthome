@@ -1,9 +1,11 @@
-# touched: 2026-11-30 22:25:54 CET - add room labels and status while preserving display widths
+# touched: 2026-11-30 22:28:24 CET - load shared templates with the fixed-width dashboard
 wallpanel:
   enabled: true
   hide_toolbar: true
   hide_sidebar: true
   fullscreen: false
   idle_time: 0
+
+streamline_templates: !include /config/www/community/streamline-card/streamline_templates.yaml
 
 views: !include_dir_list /config/dashboards/wallpanel/views
