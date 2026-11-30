@@ -289,12 +289,12 @@ sections:
         - label: Vacuum
         - icon: mdi:robot-vacuum
         - path: /dashboard-wallpanel/vacuum
-    - type: custom:streamline-card
-      template: wallpanel_navigation
-      variables:
-      - label: Scenes
-      - icon: mdi:palette
-      - path: /dashboard-wallpanel/scenes
+      - type: custom:streamline-card
+        template: wallpanel_navigation
+        variables:
+        - label: Scenes
+        - icon: mdi:palette
+        - path: /dashboard-wallpanel/scenes
     grid_options:
       columns: 8
       rows: auto
