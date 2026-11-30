@@ -1,8 +1,9 @@
 type: sections
 title: main
-max_columns: 4
+max_columns: 3
 sections:
 - type: grid
+  column_span: 2
   cards:
   - type: picture-elements
     elements:
@@ -235,8 +236,10 @@ sections:
         }
     image: https://casa.miguellobato.com/local/casa3.png
     grid_options:
-      columns: 15
-      rows: 6
+      columns: full
+      rows: auto
+- type: grid
+  cards:
   - type: grid
     columns: 2
     square: false
@@ -278,6 +281,6 @@ sections:
       - icon: mdi:palette
       - path: /dashboard-wallpanel/scenes
     grid_options:
-      columns: 8
+      columns: full
       rows: auto
-  column_span: 4
+  column_span: 1
