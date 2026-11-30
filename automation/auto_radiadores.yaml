@@ -1,6 +1,6 @@
 - id: '1763817999770'
   alias: auto_radiadores
-  description: Smart mode applies the automatic schedule; when Smart mode is off, manual radiator control is preserved. The global radiator switch still forces every radiator off.
+  description: Smart mode applies the automatic schedule; turning it off switches that radiator to manual heating at its configured target. The global radiator switch still forces every radiator off.
   triggers:
     - trigger: time_pattern
       minutes: /30
@@ -23,6 +23,10 @@
         - input_boolean.radiador_estudio_auto
         - input_boolean.radiador_entrada_auto
         - input_boolean.radiador_salon_auto
+      to: 'off'
+      id: smart_mode_disabled
+    - trigger: state
+      entity_id:
         - input_boolean.enable_radiators
         - input_boolean.vacation_mode
     - trigger: state
@@ -91,8 +95,16 @@
             - condition: trigger
               id: radiator_state
           sequence: []
+        - conditions:
+            - condition: trigger
+              id: smart_mode_disabled
+          sequence:
+            - action: script.set_radiador
+              data:
+                entity: "{{ trigger.entity_id | replace('input_boolean.', 'climate.') | replace('_auto', '') }}"
+                heating: true
       default:
-        # Only Smart-enabled radiators follow the automatic schedule; manual mode leaves them untouched.
+        # Smart-enabled radiators follow the automatic schedule; manual mode stays unchanged after its initial override.
         - choose:
             - conditions:
                 - condition: state
