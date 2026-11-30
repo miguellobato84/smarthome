@@ -1,8 +1,8 @@
 - type: module
   url: /local/community/lovelace-mushroom/mushroom.js?v=v5.3.0
 - type: module
-  url: /hacsfiles/lovelace-card-mod/card-mod.js?hacstag=190927524421
+  url: /local/community/lovelace-card-mod/card-mod.js?v=190927524421
 - type: module
   url: /local/community/lovelace-wallpanel/wallpanel.js?v=v4.69.0
 - type: module
-  url: /hacsfiles/streamline-card/streamline-card.js
+  url: /local/community/streamline-card/streamline-card.js
