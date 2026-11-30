@@ -238,42 +238,6 @@ sections:
       - icon: mdi:radiator
       - left: 70%
       - top: 90%
-    - type: custom:streamline-card
-      template: wallpanel_room_label
-      variables:
-      - label: Bedroom
-      - left: 10%
-      - top: 4%
-    - type: custom:streamline-card
-      template: wallpanel_room_label
-      variables:
-      - label: Dario
-      - left: 26%
-      - top: 4%
-    - type: custom:streamline-card
-      template: wallpanel_room_label
-      variables:
-      - label: Office
-      - left: 40%
-      - top: 4%
-    - type: custom:streamline-card
-      template: wallpanel_room_label
-      variables:
-      - label: Kitchen
-      - left: 10%
-      - top: 43%
-    - type: custom:streamline-card
-      template: wallpanel_room_label
-      variables:
-      - label: Bathroom
-      - left: 39%
-      - top: 44%
-    - type: custom:streamline-card
-      template: wallpanel_room_label
-      variables:
-      - label: Living room
-      - left: 67%
-      - top: 65%
     dark_mode_filter: brightness(1.2) contrast(1.1)
     card_mod:
       style: |
@@ -290,50 +254,46 @@ sections:
     grid_options:
       columns: 15
       rows: 6
-  - type: vertical-stack
+  - type: grid
+    columns: 2
+    square: false
     cards:
     - type: custom:streamline-card
-      template: wallpanel_status
-    - type: grid
-      columns: 2
-      square: false
-      cards:
-      - type: custom:streamline-card
-        template: wallpanel_navigation
-        variables:
-        - label: Blinds
-        - icon: mdi:blinds
-        - path: /dashboard-wallpanel/persianas
-      - type: custom:streamline-card
-        template: wallpanel_navigation
-        variables:
-        - label: Automations
-        - icon: mdi:robot
-        - path: /dashboard-wallpanel/automations
-      - type: custom:streamline-card
-        template: wallpanel_navigation
-        variables:
-        - label: Heating
-        - icon: mdi:radiator
-        - path: /dashboard-wallpanel/calefaccion
-      - type: custom:streamline-card
-        template: wallpanel_navigation
-        variables:
-        - label: Vacation
-        - icon: mdi:beach
-        - path: /dashboard-wallpanel/vacation
-      - type: custom:streamline-card
-        template: wallpanel_navigation
-        variables:
-        - label: Weather
-        - icon: mdi:weather-partly-cloudy
-        - path: /dashboard-wallpanel/weather
-      - type: custom:streamline-card
-        template: wallpanel_navigation
-        variables:
-        - label: Scenes
-        - icon: mdi:palette
-        - path: /dashboard-wallpanel/scenes
+      template: wallpanel_navigation
+      variables:
+      - label: Blinds
+      - icon: mdi:blinds
+      - path: /dashboard-wallpanel/persianas
+    - type: custom:streamline-card
+      template: wallpanel_navigation
+      variables:
+      - label: Automations
+      - icon: mdi:robot
+      - path: /dashboard-wallpanel/automations
+    - type: custom:streamline-card
+      template: wallpanel_navigation
+      variables:
+      - label: Heating
+      - icon: mdi:radiator
+      - path: /dashboard-wallpanel/calefaccion
+    - type: custom:streamline-card
+      template: wallpanel_navigation
+      variables:
+      - label: Vacation
+      - icon: mdi:beach
+      - path: /dashboard-wallpanel/vacation
+    - type: custom:streamline-card
+      template: wallpanel_navigation
+      variables:
+      - label: Weather
+      - icon: mdi:weather-partly-cloudy
+      - path: /dashboard-wallpanel/weather
+    - type: custom:streamline-card
+      template: wallpanel_navigation
+      variables:
+      - label: Scenes
+      - icon: mdi:palette
+      - path: /dashboard-wallpanel/scenes
     grid_options:
       columns: 8
       rows: auto
