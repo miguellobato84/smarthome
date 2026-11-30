@@ -7,10 +7,10 @@ sections:
   - type: picture-elements
     elements:
     - type: custom:streamline-card
-      template: radiator_picture_mushroom
+      template: temperature_picture_mushroom
       variables:
       - entity: climate.radiador_dormitorio
-      - temp_text: "{{ states('sensor.radiador_dormitorio_local_temperature') | float(0) | round(0) }}º"
+      - temperature_entity: sensor.radiador_dormitorio_local_temperature
       - icon: mdi:radiator
       - left: 10%
       - top: 32%
@@ -32,10 +32,10 @@ sections:
       tap_action:
         action: toggle
     - type: custom:streamline-card
-      template: radiator_picture_mushroom
+      template: temperature_picture_mushroom
       variables:
       - entity: climate.radiador_dario
-      - temp_text: "{{ states('sensor.sensor_temp_dario_temperature') | float(0) | round(0) }}º"
+      - temperature_entity: sensor.sensor_temp_dario_temperature
       - icon: mdi:radiator
       - left: 27%
       - top: 32%
@@ -75,10 +75,10 @@ sections:
       tap_action:
         action: toggle
     - type: custom:streamline-card
-      template: radiator_picture_mushroom
+      template: temperature_picture_mushroom
       variables:
       - entity: climate.radiador_estudio
-      - temp_text: "{{ states('sensor.sensor_temp_estudio_temperature') | float(0) | round(0) }}º"
+      - temperature_entity: sensor.sensor_temp_estudio_temperature
       - icon: mdi:radiator
       - left: 40%
       - top: 32%
@@ -140,44 +140,19 @@ sections:
       entity: switch.extractor_bano
       icon: mdi:fan
       style:
+        --state-switch-active-color: '#42a5f5'
         left: 25%
         top: 58%
         transform: translate(-50%, -50%)
       tap_action:
         action: toggle
-    - type: custom:mushroom-template-card
-      entity: sensor.sensor_temp_banod_temperature
-      primary: |
-        {{ states('sensor.sensor_temp_banod_temperature') | float(0) | round(0) }}º"
-      icon: mdi:thermometer
-      layout: horizontal
-      tap_action:
-        action: none
-      style:
-        left: 41%
-        top: 55%
-        transform: translate(-50%, -50%)
-      card_mod:
-        style: |
-          ha-card {
-            background: transparent !important;
-            box-shadow: none !important;
-            border: none !important;
-            padding: 0 !important;
-            --icon-size: 22px;
-          }
-          .content {
-            gap: 0px !important;
-          }
-          .container {
-            gap: 0px !important;
-          }
-          ha-tile-info {
-            margin-left: 0 !important;
-          }
-          ha-state-icon {
-            margin-right: 0 !important;
-          }
+    - type: custom:streamline-card
+      template: temperature_picture_mushroom
+      variables:
+      - entity: sensor.sensor_temp_banod_temperature
+      - icon: mdi:thermometer
+      - left: 41%
+      - top: 55%
     - type: state-icon
       entity: switch.luz_donut
       icon: mdi:record-circle
@@ -215,144 +190,93 @@ sections:
       tap_action:
         action: toggle
     - type: custom:streamline-card
-      template: radiator_picture_mushroom
+      template: temperature_picture_mushroom
       variables:
       - entity: climate.melcloudhome_1986_5325
-      - temp_text: "{{ state_attr(entity, 'temperature') | float(0) | round(0) }}º"
+      - temperature_attribute: temperature
+      - prefix: "Set "
       - icon: mdi:air-filter
       - left: 70%
       - top: 85%
     - type: custom:streamline-card
-      template: radiator_picture_mushroom
+      template: temperature_picture_mushroom
       variables:
       - entity: climate.radiador_entrada
-      - temp_text: "{{ states('sensor.sensor_temp_salon_temperature') | float(0) | round(0) }}º"
+      - temperature_entity: sensor.sensor_temp_salon_temperature
       - icon: mdi:radiator
       - left: 70%
       - top: 35%
-    - type: custom:mushroom-template-card
-      entity: sensor.majadahonda_temperatura
-      primary: |
-        {{ states('sensor.majadahonda_temperatura') | float(0) | round(0) }}º
-      icon: mdi:thermometer
-      icon_color: >
-        {% set temp = states('sensor.majadahonda_temperatura') | float(0) %}
-        {% if temp < 12 %}
-          blue
-        {% elif temp <= 24 %}
-          green
-        {% else %}
-          red
-        {% endif %}
-      layout: horizontal
-      tap_action:
-        action: none
-      style:
-        left: 80%
-        top: 10%
-        transform: translate(-50%, -50%)
-      card_mod:
-        style: |
-          {% set temp = states('sensor.majadahonda_temperatura') | float(0) %}
-          {% if temp < 12 %}
-            {% set color = '#4f8fda' %}
-          {% elif temp <= 24 %}
-            {% set color = '#43a047' %}
-          {% else %}
-            {% set color = '#e53935' %}
-          {% endif %}
-          ha-card {
-            background: transparent !important;
-            box-shadow: none !important;
-            border: none !important;
-            padding: 0 !important;
-            --icon-size: 22px;
-          }
-          mushroom-state-info$ .primary {
-            color: {{ color }} !important;
-          }
-          .content {
-            gap: 0px !important;
-          }
-          .container {
-            gap: 0px !important;
-          }
-          ha-tile-info {
-            margin-left: 0 !important;
-          }
-          ha-state-icon {
-            margin-right: 0 !important;
-          }
     - type: custom:streamline-card
-      template: radiator_picture_mushroom
+      template: temperature_picture_mushroom
+      variables:
+      - entity: sensor.majadahonda_temperatura
+      - icon: mdi:thermometer
+      - color_mode: outdoor
+      - left: 80%
+      - top: 10%
+    - type: custom:streamline-card
+      template: temperature_picture_mushroom
       variables:
       - entity: climate.radiador_salon
-      - temp_text: "{{ states('sensor.sensor_temp_salon_temperature') | float(0) | round(0) }}º"
+      - temperature_entity: sensor.sensor_temp_salon_temperature
       - icon: mdi:radiator
       - left: 70%
       - top: 90%
+    card_mod:
+      style: |
+        ha-card {
+          --state-inactive-color: #9e9e9e;
+          --state-unavailable-color: #666666;
+          --state-light-active-color: #ffca28;
+          --state-switch-active-color: #ffca28;
+          --state-fan-active-color: #42a5f5;
+          --state-cover-active-color: #42a5f5;
+        }
     image: https://casa.miguellobato.com/local/casa3.png
     grid_options:
       columns: 15
       rows: 6
-  - type: custom:mushroom-template-card
-    primary: Blinds
-    icon: mdi:blinds
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-wallpanel/persianas
-    features_position: bottom
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+    - type: custom:streamline-card
+      template: wallpanel_navigation
+      variables:
+      - label: Blinds
+      - icon: mdi:blinds
+      - path: /dashboard-wallpanel/persianas
+    - type: custom:streamline-card
+      template: wallpanel_navigation
+      variables:
+      - label: Automations
+      - icon: mdi:robot
+      - path: /dashboard-wallpanel/automations
+    - type: custom:streamline-card
+      template: wallpanel_navigation
+      variables:
+      - label: Heating
+      - icon: mdi:radiator
+      - path: /dashboard-wallpanel/calefaccion
+    - type: custom:streamline-card
+      template: wallpanel_navigation
+      variables:
+      - label: Vacation
+      - icon: mdi:beach
+      - path: /dashboard-wallpanel/vacation
+    - type: custom:streamline-card
+      template: wallpanel_navigation
+      variables:
+      - label: Weather
+      - icon: mdi:weather-partly-cloudy
+      - path: /dashboard-wallpanel/weather
+    - type: custom:streamline-card
+      template: wallpanel_navigation
+      variables:
+      - label: Scenes
+      - icon: mdi:palette
+      - path: /dashboard-wallpanel/scenes
     grid_options:
       columns: 8
-      rows: 1
-  - type: custom:mushroom-template-card
-    primary: Automations
-    icon: mdi:robot
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-wallpanel/automations
-    features_position: bottom
-    grid_options:
-      columns: 8
-      rows: 1
-  - type: custom:mushroom-template-card
-    primary: Heating
-    icon: mdi:radiator
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-wallpanel/calefaccion
-    features_position: bottom
-    grid_options:
-      columns: 8
-      rows: 1
-  - type: custom:mushroom-template-card
-    primary: Vacation
-    icon: mdi:beach
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-wallpanel/vacation
-    features_position: bottom
-    grid_options:
-      columns: 8
-      rows: 1
-  - type: custom:mushroom-template-card
-    primary: Weather
-    icon: mdi:weather-partly-cloudy
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-wallpanel/weather
-    features_position: bottom
-    grid_options:
-      columns: 8
-      rows: 1
-  - type: custom:mushroom-template-card
-    primary: Scenes
-    icon: mdi:palette
-    tap_action:
-      action: navigate
-      navigation_path: /dashboard-wallpanel/scenes
-    features_position: bottom
-    grid_options:
-      columns: 8
-      rows: 1
+      rows: auto
   column_span: 4

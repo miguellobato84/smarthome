@@ -1,11 +1,17 @@
-radiator_picture_mushroom:
+temperature_picture_mushroom:
   element:
     type: custom:mushroom-template-card
-    primary: '[[temp_text]]'
+    primary: >-
+      {% set source = '[[temperature_entity]]' or entity %}
+      {% set attribute = '[[temperature_attribute]]' %}
+      {% set value = state_attr(source, attribute) if attribute else states(source) %}
+      {{ '[[prefix]]' ~ (value | float(0) | round(0) | int) ~ '°C' if has_value(source) and is_number(value) else '—' }}
     entity: "[[entity]]"
     icon: "[[icon]]"
-    layout: horizontal
+    vertical: false
     tap_action:
+      action: none
+    icon_tap_action:
       action: none
     style:
       left: "[[left]]"
@@ -32,15 +38,43 @@ radiator_picture_mushroom:
         ha-state-icon {
           margin-right: 0 !important;
         }
-    icon_color: |-
+    color: |-
       {% set mode = states("[[entity]]") %}
       {% set a = state_attr("[[entity]]", "hvac_action") %}
-      {% if a == "heating" and mode not in ["off", "unknown", "unavailable"] %}
-        red
+      {% if '[[color_mode]]' == 'outdoor' %}
+        {% if not is_number(mode) %}
+          grey
+        {% elif mode | float(0) < 12 %}
+          blue
+        {% elif mode | float(0) <= 24 %}
+          green
+        {% else %}
+          red
+        {% endif %}
+      {% elif a == "heating" and mode not in ["off", "unknown", "unavailable"] %}
+        orange
       {% elif a == "cooling" and mode not in ["off", "unknown", "unavailable"] %}
         blue
       {% else %}
-        gray
+        grey
       {% endif %}
   default:
   - icon: mdi:radiator
+  - temperature_entity: ''
+  - temperature_attribute: ''
+  - prefix: ''
+  - color_mode: hvac
+
+wallpanel_navigation:
+  card:
+    type: custom:mushroom-template-card
+    primary: '[[label]]'
+    icon: '[[icon]]'
+    color: grey
+    vertical: true
+    tap_action:
+      action: navigate
+      navigation_path: '[[path]]'
+    icon_tap_action:
+      action: navigate
+      navigation_path: '[[path]]'
