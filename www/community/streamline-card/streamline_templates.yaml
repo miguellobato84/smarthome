@@ -79,3 +79,117 @@ wallpanel_navigation:
     icon_tap_action:
       action: navigate
       navigation_path: '[[path]]'
+
+wallpanel_weather_picture:
+  element:
+    type: custom:streamline-card
+    template: wallpanel_weather_banner
+    variables:
+    - temperature_entity: '[[temperature_entity]]'
+    - weather_entity: '[[weather_entity]]'
+    style:
+      left: '[[left]]'
+      top: '[[top]]'
+      width: '[[width]]'
+      height: auto
+      transform: translate(-50%, -50%)
+      --vertical-stack-card-gap: 0px
+
+wallpanel_weather_banner:
+  card:
+    type: vertical-stack
+    cards:
+    - type: custom:mushroom-template-card
+      entity: '[[temperature_entity]]'
+      primary: >-
+        {% set value = states(entity) %}
+        {{ ((value | float(0) | round(0) | int) ~ '°C') if is_number(value) else '—' }} · Forecast
+      icon: >-
+        {{ states('[[weather_entity]]') if has_value('[[weather_entity]]') else 'mdi:weather-partly-cloudy' }}
+      color: blue
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-wallpanel/weather
+      icon_tap_action:
+        action: navigate
+        navigation_path: /dashboard-wallpanel/weather
+      card_mod:
+        style: |
+          ha-card {
+            background: rgba(28, 28, 28, 0.94) !important;
+            border: 1px solid var(--divider-color) !important;
+            border-bottom: none !important;
+            border-radius: 10px 10px 0 0 !important;
+            box-shadow: none !important;
+            --row-height: 28px;
+            --ha-tile-info-primary-font-size: 12px;
+          }
+          .content {
+            padding: 0 8px !important;
+            min-height: 28px !important;
+            gap: 6px !important;
+          }
+          ha-tile-icon {
+            padding: 0 !important;
+            margin: 0 !important;
+          }
+          ha-tile-icon.weather svg {
+            width: 24px !important;
+            height: 24px !important;
+          }
+    - type: weather-forecast
+      entity: '[[weather_entity]]'
+      name: Forecast
+      show_current: false
+      show_forecast: true
+      forecast_type: hourly
+      forecast_slots: 3
+      round_temperature: true
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-wallpanel/weather
+      card_mod:
+        style: |
+          ha-card {
+            background: rgba(28, 28, 28, 0.94) !important;
+            border: 1px solid var(--divider-color) !important;
+            border-top: none !important;
+            border-radius: 0 0 10px 10px !important;
+            box-shadow: none !important;
+            padding: 4px 0 6px !important;
+          }
+          .forecast {
+            padding: 0 6px !important;
+            cursor: pointer !important;
+          }
+          .forecast > div,
+          .forecast-day {
+            min-width: 0 !important;
+          }
+          .forecast-day-content {
+            justify-content: space-around;
+          }
+          .forecast-item {
+            min-width: 0 !important;
+            padding: 0 6px !important;
+            gap: 2px !important;
+          }
+          .forecast-item-label {
+            font-size: 10px !important;
+          }
+          .forecast .temp {
+            font-size: 12px !important;
+          }
+          .forecast-image-icon {
+            padding: 2px 0 !important;
+          }
+          .forecast-image-icon > * {
+            width: 20px !important;
+            height: 20px !important;
+            --mdc-icon-size: 20px;
+          }
+          .forecast-day-header-slot,
+          .forecast-item.label-only,
+          .templow {
+            display: none !important;
+          }

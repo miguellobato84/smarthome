@@ -223,13 +223,13 @@ sections:
       - left: 70%
       - top: 35%
     - type: custom:streamline-card
-      template: temperature_picture_mushroom
+      template: wallpanel_weather_picture
       variables:
-      - entity: sensor.majadahonda_temperatura
-      - icon: mdi:thermometer
-      - color_mode: outdoor
-      - left: 80%
-      - top: 10%
+      - temperature_entity: sensor.majadahonda_temperatura
+      - weather_entity: weather.forecast_majadahonda
+      - left: 75%
+      - top: 15%
+      - width: 44%
     - type: custom:streamline-card
       template: temperature_picture_mushroom
       variables:
@@ -254,40 +254,36 @@ sections:
     grid_options:
       columns: 15
       rows: 6
-  - type: grid
-    columns: 2
-    square: false
+  - type: vertical-stack
     cards:
-    - type: custom:streamline-card
-      template: wallpanel_navigation
-      variables:
-      - label: Blinds
-      - icon: mdi:blinds
-      - path: /dashboard-wallpanel/persianas
-    - type: custom:streamline-card
-      template: wallpanel_navigation
-      variables:
-      - label: Automations
-      - icon: mdi:robot
-      - path: /dashboard-wallpanel/automations
-    - type: custom:streamline-card
-      template: wallpanel_navigation
-      variables:
-      - label: Heating
-      - icon: mdi:radiator
-      - path: /dashboard-wallpanel/calefaccion
-    - type: custom:streamline-card
-      template: wallpanel_navigation
-      variables:
-      - label: Vacation
-      - icon: mdi:beach
-      - path: /dashboard-wallpanel/vacation
-    - type: custom:streamline-card
-      template: wallpanel_navigation
-      variables:
-      - label: Weather
-      - icon: mdi:weather-partly-cloudy
-      - path: /dashboard-wallpanel/weather
+    - type: grid
+      columns: 2
+      square: false
+      cards:
+      - type: custom:streamline-card
+        template: wallpanel_navigation
+        variables:
+        - label: Blinds
+        - icon: mdi:blinds
+        - path: /dashboard-wallpanel/persianas
+      - type: custom:streamline-card
+        template: wallpanel_navigation
+        variables:
+        - label: Automations
+        - icon: mdi:robot
+        - path: /dashboard-wallpanel/automations
+      - type: custom:streamline-card
+        template: wallpanel_navigation
+        variables:
+        - label: Heating
+        - icon: mdi:radiator
+        - path: /dashboard-wallpanel/calefaccion
+      - type: custom:streamline-card
+        template: wallpanel_navigation
+        variables:
+        - label: Vacation
+        - icon: mdi:beach
+        - path: /dashboard-wallpanel/vacation
     - type: custom:streamline-card
       template: wallpanel_navigation
       variables:

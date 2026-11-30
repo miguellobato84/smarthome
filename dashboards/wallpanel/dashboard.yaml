@@ -1,4 +1,4 @@
-# touched: 2026-11-30 22:44:13 CET - remove room labels and duplicate navigation shortcuts
+# touched: 2026-11-30 23:04:51 CET - add a compact forecast shortcut on the map
 wallpanel:
   enabled: true
   hide_toolbar: true
