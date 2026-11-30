@@ -100,7 +100,7 @@ wallpanel_navigation:
           --ha-tile-info-primary-color: #e0e3e7;
         }
         ha-tile-icon {
-          --tile-icon-color: #9cabb8;
+          --tile-icon-color: #9cabb8 !important;
           --tile-icon-opacity: 0;
           --tile-icon-hover-opacity: 0;
         }

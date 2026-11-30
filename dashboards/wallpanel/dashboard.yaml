@@ -1,4 +1,4 @@
-# touched: 2026-11-30 23:37:29 CET - soften wallpanel visual styling
+# touched: 2026-11-30 23:38:29 CET - apply muted navigation icon color
 wallpanel:
   enabled: true
   hide_toolbar: true
