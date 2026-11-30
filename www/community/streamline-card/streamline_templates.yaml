@@ -34,7 +34,17 @@ temperature_picture_mushroom:
         }
         ha-tile-info {
           margin-left: 0 !important;
+          padding: 0 3px;
+          border-radius: 4px;
+          background: rgba(24, 26, 29, 0.72);
+          font-variant-numeric: tabular-nums;
           --ha-tile-info-primary-font-size: clamp(10px, 1.1vw, 14px);
+          --ha-tile-info-primary-font-weight: 500;
+          --ha-tile-info-primary-color: #e0e3e7;
+        }
+        ha-tile-icon {
+          --tile-icon-opacity: 0;
+          --tile-icon-hover-opacity: 0;
         }
         ha-state-icon {
           margin-right: 0 !important;
@@ -79,6 +89,21 @@ wallpanel_navigation:
     icon_tap_action:
       action: navigate
       navigation_path: '[[path]]'
+    card_mod:
+      style: |
+        ha-card {
+          background: #1b1d20 !important;
+          border: 1px solid rgba(180, 193, 205, 0.10) !important;
+          border-radius: 14px !important;
+          box-shadow: none !important;
+          --ha-tile-info-primary-font-weight: 500;
+          --ha-tile-info-primary-color: #e0e3e7;
+        }
+        ha-tile-icon {
+          --tile-icon-color: #9cabb8;
+          --tile-icon-opacity: 0;
+          --tile-icon-hover-opacity: 0;
+        }
 
 wallpanel_weather_picture:
   element:
@@ -109,8 +134,8 @@ wallpanel_weather_banner:
     card_mod:
       style: |
         ha-card {
-          background: rgba(28, 28, 28, 0.94) !important;
-          border: 1px solid var(--divider-color) !important;
+          background: rgba(27, 29, 32, 0.58) !important;
+          border: 1px solid rgba(180, 193, 205, 0.06) !important;
           border-radius: 10px !important;
           box-shadow: none !important;
           padding: 6px 0 !important;
@@ -155,9 +180,14 @@ wallpanel_weather_banner:
           gap: 2px !important;
         }
         .forecast-item-label {
+          color: #a4abb4;
+          font-variant-numeric: tabular-nums;
           font-size: 10px !important;
         }
         .forecast .temp {
+          color: #e0e3e7;
+          font-variant-numeric: tabular-nums;
+          font-weight: 500;
           font-size: 12px !important;
         }
         .forecast-image-icon {

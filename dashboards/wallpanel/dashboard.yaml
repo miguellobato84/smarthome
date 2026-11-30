@@ -1,4 +1,4 @@
-# touched: 2026-11-30 23:36:28 CET - make scene navigation buttons uniform
+# touched: 2026-11-30 23:37:29 CET - soften wallpanel visual styling
 wallpanel:
   enabled: true
   hide_toolbar: true
