@@ -1,9 +1,9 @@
 type: sections
 title: main
-max_columns: 3
+# Preserve the original width allocation for the wall display.
+max_columns: 4
 sections:
 - type: grid
-  column_span: 2
   cards:
   - type: picture-elements
     elements:
@@ -236,10 +236,8 @@ sections:
         }
     image: https://casa.miguellobato.com/local/casa3.png
     grid_options:
-      columns: full
-      rows: auto
-- type: grid
-  cards:
+      columns: 15
+      rows: 6
   - type: grid
     columns: 2
     square: false
@@ -281,6 +279,6 @@ sections:
       - icon: mdi:palette
       - path: /dashboard-wallpanel/scenes
     grid_options:
-      columns: full
+      columns: 8
       rows: auto
-  column_span: 1
+  column_span: 4
