@@ -12,7 +12,7 @@ This folder contains Home Assistant automations split by topic. Each file holds 
 - `luz_estudio.yaml`: studio light automation.
 - `low_battery_alerts.yaml`: notify the Pixel 10 when monitored smart-home batteries fall below 20%, with a daily reminder while any remain low.
 - `system_health_alerts.yaml`: notify the Pixel 10 about sustained Zigbee/MELCloud outages and unavailable critical devices, including recovery notices.
-- `vacation_mode.yaml`: validate the return date, expire vacation mode, and keep AC heating off while active.
+- `vacation_mode.yaml`: validate the return date, boost all radiators when it expires, and keep AC heating off while active. Smart mode returns after its existing four-hour manual-mode timer.
 - `persianas_auto.yaml`: automatic blind/shutter automation for studio and Dario.
 - `auto_radiadores.yaml`: external temperature-based radiator control.
 - `globo_dario.yaml`: mirrors Globo Dario switch state to Globito light.
