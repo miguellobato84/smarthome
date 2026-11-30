@@ -100,7 +100,8 @@ wallpanel_weather_banner:
     show_current: false
     show_forecast: true
     forecast_type: hourly
-    forecast_slots: 3
+    # Seven hourly entries supply samples at 0h, 3h and 6h.
+    forecast_slots: 7
     round_temperature: true
     tap_action:
       action: navigate
@@ -110,7 +111,7 @@ wallpanel_weather_banner:
         ha-card {
           background: rgba(28, 28, 28, 0.94) !important;
           border: 1px solid var(--divider-color) !important;
-            border-radius: 10px !important;
+          border-radius: 10px !important;
           box-shadow: none !important;
           padding: 6px 0 !important;
         }
@@ -124,6 +125,23 @@ wallpanel_weather_banner:
         }
         .forecast-day-content {
           justify-content: space-around;
+        }
+        /* Sample every third hour in the compact, ungrouped layout. */
+        .forecast-item {
+          display: none !important;
+        }
+        .forecast > .forecast-item:nth-child(3n + 1 of .forecast-item:not(.label-only)),
+        .forecast-day:first-child .forecast-item:nth-child(3n + 1) {
+          display: flex !important;
+        }
+        /* Carry the sampling offset across midnight in the grouped layout. */
+        .forecast-day:first-child:has(.forecast-item:nth-child(3n + 1):last-child)
+          + .forecast-day .forecast-item:nth-child(3n),
+        .forecast-day:first-child:has(.forecast-item:nth-child(3n + 2):last-child)
+          + .forecast-day .forecast-item:nth-child(3n + 2),
+        .forecast-day:first-child:has(.forecast-item:nth-child(3n):last-child)
+          + .forecast-day .forecast-item:nth-child(3n + 1) {
+          display: flex !important;
         }
         .forecast-item {
           min-width: 0 !important;
