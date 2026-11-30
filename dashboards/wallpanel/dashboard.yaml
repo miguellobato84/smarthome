@@ -1,4 +1,4 @@
-# touched: 2026-11-30 21:34:08 CET - refine navigation, state colors and temperature labels
+# touched: 2026-11-30 21:36:42 CET - align inactive icon fallback with the floor-plan palette
 wallpanel:
   enabled: true
   hide_toolbar: true
