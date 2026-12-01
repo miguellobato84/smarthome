@@ -3,7 +3,7 @@
   description: Smart mode applies the automatic schedule; turning it off switches that radiator to manual heating at its configured target. The global radiator switch still forces every radiator off.
   triggers:
     - trigger: time_pattern
-      minutes: /30
+      minutes: /10
     - trigger: homeassistant
       event: start
       id: startup
