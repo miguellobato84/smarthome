@@ -1,0 +1,46 @@
+apply_radiador_schedule:
+  alias: Apply Radiator Schedule
+  description: Apply the scheduled heating state to smart-mode radiators.
+  mode: parallel
+  fields:
+    entity:
+      description: Radiator entity (climate.*) or a list of entities
+      example: climate.radiador_salon
+  variables:
+    entities: "{{ [entity] if entity is string else entity }}"
+  sequence:
+    - repeat:
+        for_each: "{{ entities }}"
+        sequence:
+          - variables:
+              clim_entity: "{{ repeat.item }}"
+              auto_entity: >-
+                {{ clim_entity | replace('climate.', 'input_boolean.') ~ '_auto' }}
+              hour: "{{ now().hour }}"
+              is_workday: "{{ is_state('binary_sensor.workday_sensor_es_md', 'on') }}"
+              light_on: "{{ is_state('light.luz_abuelo', 'on') }}"
+              heating_requested: >-
+                {% if clim_entity == 'climate.radiador_dormitorio' %}
+                  {{ 18 <= (hour | int) < 20 }}
+                {% elif clim_entity == 'climate.radiador_dario' %}
+                  {% if is_workday | bool %}
+                    {{ (7 <= (hour | int) < 9) or (17 <= (hour | int) < 20) }}
+                  {% else %}
+                    {{ 7 <= (hour | int) < 19 }}
+                  {% endif %}
+                {% elif clim_entity == 'climate.radiador_estudio' %}
+                  {{ (is_workday | bool) and 7 <= (hour | int) < 16 }}
+                {% elif clim_entity in ['climate.radiador_entrada', 'climate.radiador_salon'] %}
+                  {{ 7 <= (hour | int) < 22 or (light_on | bool) }}
+                {% else %}
+                  false
+                {% endif %}
+          - choose:
+              - conditions:
+                  - condition: template
+                    value_template: "{{ is_state(auto_entity, 'on') }}"
+                sequence:
+                  - action: script.set_radiador
+                    data:
+                      entity: "{{ clim_entity }}"
+                      heating: "{{ heating_requested }}"
