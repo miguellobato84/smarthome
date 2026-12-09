@@ -4,6 +4,9 @@
     switch.luz_donut:
       friendly_name: luz_donut
       state: 'on'
+    switch.globo_dario:
+      friendly_name: globo_dario
+      state: 'on'
     light.luz_mouille:
       effect_list:
       - blink
