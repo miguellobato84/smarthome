@@ -12,6 +12,7 @@ This folder contains Home Assistant automations split by topic. Each file holds 
 - `luz_estudio.yaml`: studio light automation.
 - `low_battery_alerts.yaml`: notify the Pixel 10 when monitored smart-home batteries fall below 20%, with a daily reminder while any remain low.
 - `system_health_alerts.yaml`: notify the Pixel 10 about sustained Zigbee/MELCloud outages and unavailable critical devices, including recovery notices.
+- `tree_light_radiator_schedule.yaml`: turn on the tree light at sunset when radiators are enabled and vacation mode is off, then turn it off at 22:00.
 - `vacation_mode.yaml`: validate the return date, boost all radiators when it expires, and keep AC heating off while active. Smart mode returns after its existing four-hour manual-mode timer.
 - `persianas_auto.yaml`: automatic blind/shutter automation for studio and Dario.
 - `auto_radiadores.yaml`: external temperature-based radiator control.
