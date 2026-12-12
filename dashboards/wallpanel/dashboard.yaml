@@ -1,4 +1,4 @@
-# touched: 2026-12-12 09:06:25 CET - replace Mouille lamp with Christmas tree switch
+# touched: 2026-12-12 21:58:33 CET - show radiator temperature history on icon tap
 wallpanel:
   enabled: true
   hide_toolbar: true

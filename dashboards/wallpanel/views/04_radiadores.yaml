@@ -77,6 +77,9 @@ sections:
         gray
       {% endif %}
     multiline_secondary: true
+    icon_tap_action:
+      action: more-info
+      entity: sensor.radiador_dormitorio_local_temperature
     grid_options:
       columns: 8
       rows: 1
@@ -126,6 +129,9 @@ sections:
         gray
       {% endif %}
     multiline_secondary: true
+    icon_tap_action:
+      action: more-info
+      entity: sensor.sensor_temp_dario_temperature
     grid_options:
       columns: 8
       rows: 1
@@ -175,6 +181,9 @@ sections:
         gray
       {% endif %}
     multiline_secondary: true
+    icon_tap_action:
+      action: more-info
+      entity: sensor.sensor_temp_estudio_temperature
     grid_options:
       columns: 8
       rows: 1
@@ -222,6 +231,9 @@ sections:
         gray
       {% endif %}
     multiline_secondary: true
+    icon_tap_action:
+      action: more-info
+      entity: number.radiador_entrada_external_temperature_input
     grid_options:
       columns: 8
       rows: 1
@@ -269,6 +281,9 @@ sections:
         gray
       {% endif %}
     multiline_secondary: true
+    icon_tap_action:
+      action: more-info
+      entity: sensor.sensor_temp_salon_temperature
     grid_options:
       columns: 8
       rows: 1
