@@ -196,9 +196,9 @@ sections:
       tap_action:
         action: toggle
     - type: state-icon
-      entity: switch.luz_arbol
-      title: Christmas tree
-      icon: mdi:pine-tree
+      entity: light.luz_mouille
+      title: Mouille light
+      icon: mdi:lightbulb
       style:
         left: 60%
         top: 90%
