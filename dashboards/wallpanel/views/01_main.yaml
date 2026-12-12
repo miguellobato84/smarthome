@@ -12,6 +12,9 @@ sections:
       variables:
       - entity: climate.radiador_dormitorio
       - temperature_entity: sensor.radiador_dormitorio_local_temperature
+      - icon_tap_action:
+          action: more-info
+          entity: sensor.radiador_dormitorio_local_temperature
       - icon: mdi:radiator
       - left: 10%
       - top: 32%
@@ -39,6 +42,9 @@ sections:
       variables:
       - entity: climate.radiador_dario
       - temperature_entity: sensor.sensor_temp_dario_temperature
+      - icon_tap_action:
+          action: more-info
+          entity: sensor.sensor_temp_dario_temperature
       - icon: mdi:radiator
       - left: 27%
       - top: 32%
@@ -86,6 +92,9 @@ sections:
       variables:
       - entity: climate.radiador_estudio
       - temperature_entity: sensor.sensor_temp_estudio_temperature
+      - icon_tap_action:
+          action: more-info
+          entity: sensor.sensor_temp_estudio_temperature
       - icon: mdi:radiator
       - left: 40%
       - top: 32%
@@ -219,6 +228,9 @@ sections:
       variables:
       - entity: climate.radiador_entrada
       - temperature_entity: sensor.sensor_temp_salon_temperature
+      - icon_tap_action:
+          action: more-info
+          entity: sensor.sensor_temp_salon_temperature
       - icon: mdi:radiator
       - left: 70%
       - top: 35%
@@ -234,6 +246,9 @@ sections:
       variables:
       - entity: climate.radiador_salon
       - temperature_entity: sensor.sensor_temp_salon_temperature
+      - icon_tap_action:
+          action: more-info
+          entity: sensor.sensor_temp_salon_temperature
       - icon: mdi:radiator
       - left: 70%
       - top: 90%

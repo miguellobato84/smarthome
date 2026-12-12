@@ -1,4 +1,7 @@
 temperature_picture_mushroom:
+  default:
+    icon_tap_action:
+      action: none
   element:
     type: custom:mushroom-template-card
     primary: >-
@@ -11,8 +14,7 @@ temperature_picture_mushroom:
     vertical: false
     tap_action:
       action: none
-    icon_tap_action:
-      action: none
+    icon_tap_action: '[[icon_tap_action]]'
     style:
       left: "[[left]]"
       top: "[[top]]"
