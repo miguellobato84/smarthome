@@ -1,1 +1,3 @@
 timestamp,radiator,hvac_mode,target_temperature,current_temperature,reference_temperature,valve_opening_degree
+2026-12-14T13:50:01.219457+01:00,climate.radiador_entrada,heat,21.0,20.6,20.6,50
+2026-12-14T13:50:01.674185+01:00,climate.radiador_salon,heat,21.0,20.6,20.6,50
