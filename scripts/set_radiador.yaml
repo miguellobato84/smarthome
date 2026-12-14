@@ -150,6 +150,6 @@ set_radiador:
               - action: notify.send_message
                 continue_on_error: true
                 target:
-                  entity_id: notify.radiator_events
+                  entity_id: notify.file
                 data:
                   message: "{{ now().isoformat() }},{{ clim_entity }},{{ desired_mode }},{{ target_helper_value if target_will_be_set else current_target }},{{ measured_temperature }},{{ reference_temperature }},{{ desired_valve | float | round(0) }}"
