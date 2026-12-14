@@ -38,6 +38,39 @@ set_radiador:
               diff: "{{ target_helper_value - t_act }}"
               valve_entity: >-
                 {{ clim_entity | replace('climate.', 'number.') ~ '_valve_opening_degree' }}
+              reference_sensor: >-
+                {{ {
+                  'climate.radiador_dario': 'sensor.sensor_temp_dario_temperature',
+                  'climate.radiador_estudio': 'sensor.sensor_temp_estudio_temperature',
+                  'climate.radiador_entrada': 'sensor.sensor_temp_salon_temperature',
+                  'climate.radiador_salon': 'sensor.sensor_temp_salon_temperature'
+                }.get(clim_entity, '') }}
+              reference_temperature: >-
+                {{ states(reference_sensor) if reference_sensor else t_act }}
+              current_mode: "{{ states(clim_entity) }}"
+              current_target: "{{ state_attr(clim_entity, 'temperature') | float(0) }}"
+              current_valve: "{{ states(valve_entity) | float(0) }}"
+              measured_temperature: "{{ state_attr(clim_entity, 'current_temperature') }}"
+              should_heat: >-
+                {{ heating_requested and valid_readings and
+                   (is_state(auto_entity, 'off') or diff > 0) }}
+              desired_mode: "{{ 'heat' if should_heat else 'off' }}"
+              desired_valve: >-
+                {% if should_heat %}
+                  {% if is_state(auto_entity, 'off') or diff >= 1 %}
+                    100
+                  {% else %}
+                    50
+                  {% endif %}
+                {% else %}
+                  {{ current_valve }}
+                {% endif %}
+              target_will_be_set: "{{ should_heat }}"
+              result_changed: >-
+                {{ current_mode != desired_mode or
+                   (desired_mode == 'heat' and target_will_be_set and
+                    ((current_target - target_helper_value) | abs > 0.01 or
+                     (current_valve - (desired_valve | float)) | abs > 0.01)) }}
           - action: logbook.log
             data:
               name: Radiator Debug
@@ -110,3 +143,13 @@ set_radiador:
                   entity_id: "{{ clim_entity }}"
                 data:
                   hvac_mode: "off"
+          - if:
+              - condition: template
+                value_template: "{{ result_changed }}"
+            then:
+              - action: notify.send_message
+                continue_on_error: true
+                target:
+                  entity_id: notify.radiator_events
+                data:
+                  message: "{{ now().isoformat() }},{{ clim_entity }},{{ desired_mode }},{{ target_helper_value if target_will_be_set else current_target }},{{ measured_temperature }},{{ reference_temperature }},{{ desired_valve | float | round(0) }}"

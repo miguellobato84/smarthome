@@ -1,4 +1,8 @@
 default_config:
+homeassistant:
+  allowlist_external_dirs:
+    - /config
+
 automation: !include_dir_merge_list automation
 script: !include_dir_merge_named scripts
 scene: !include_dir_merge_list scenes
