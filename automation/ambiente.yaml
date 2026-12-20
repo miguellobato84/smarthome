@@ -8,12 +8,12 @@
   - at: input_datetime.go_to_school
     id: morning_off
     trigger: time
-  - event: sunset
-    id: evening_on
-    trigger: sun
   - at: input_datetime.go_to_bed
     id: night_off
     trigger: time
+  - event: sunset
+    id: evening_on
+    trigger: sun
   conditions: []
   actions:
   - choose:
@@ -43,5 +43,5 @@
         id: night_off
       sequence:
       - target:
-          entity_id: scene.ambiente_off
+          entity_id: scene.ambiente_night
         action: scene.turn_on

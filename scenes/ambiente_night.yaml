@@ -1,0 +1,20 @@
+- id: ambiente_night
+  name: ambiente_night
+  entities:
+    switch.luz_donut:
+      state: 'off'
+    switch.globo_dario:
+      state: 'off'
+    light.luz_mouille:
+      state: 'off'
+    light.luz_akari:
+      state: 'off'
+    light.luz_globito:
+      state: 'off'
+    light.luz_abuelo:
+      state: 'on'
+      brightness: 112
+      color_temp_kelvin: 2457
+    switch.luz_arbol:
+      state: 'on'
+  metadata: {}

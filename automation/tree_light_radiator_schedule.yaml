@@ -31,4 +31,7 @@
             - action: switch.turn_off
               target:
                 entity_id: switch.luz_arbol
+            - action: light.turn_off
+              target:
+                entity_id: light.luz_abuelo
   mode: single
