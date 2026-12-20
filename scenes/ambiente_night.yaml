@@ -11,6 +11,8 @@
       state: 'off'
     light.luz_globito:
       state: 'off'
+    media_player.salon_tv_tq50ls03fauxxc:
+      state: 'off'
     light.luz_abuelo:
       state: 'on'
       brightness: 112
