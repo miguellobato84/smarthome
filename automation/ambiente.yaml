@@ -20,6 +20,9 @@
     - conditions:
       - condition: trigger
         id: morning_on
+      - condition: state
+        entity_id: binary_sensor.workday_sensor_es_md
+        state: 'on'
       sequence:
       - target:
           entity_id: scene.ambiente_on
